@@ -1,5 +1,7 @@
 /* Constelación de productos */
 .cons-sec .stars{opacity:.7}
+.cons-sec .ph{position:relative;padding-bottom:22px}
+.cons-sec .ph::after{content:"";position:absolute;left:0;bottom:0;width:min(100%,380px);height:1px;background:linear-gradient(90deg,rgba(237,234,245,.18),transparent);pointer-events:none}
 .cons{position:relative;margin-top:18px}
 .cons .vp{position:relative;height:var(--ch,520px);overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .cons .vp:active{cursor:grabbing}
@@ -13,21 +15,21 @@
 .cl i{position:absolute;display:block;transform-origin:0 50%}
 .cl .seg{height:1.2px;margin-top:-.6px;background:rgba(237,234,245,.22);transition:background-color 500ms ease}
 .cl .seg.on{height:1.4px;margin-top:-.7px;background:none;overflow:hidden}
-.cl .seg.on::before{content:"";position:absolute;inset:0 0 0 -22px;background:repeating-linear-gradient(90deg,rgba(95,214,255,.8) 0 4px,transparent 4px 11px);animation:segMove 1.6s linear infinite}
-@keyframes segMove{to{transform:translate3d(22px,0,0)}}
+.cl .seg.on::before{content:"";position:absolute;inset:0 0 0 -28px;background:repeating-linear-gradient(90deg,rgba(95,214,255,.8) 0 6px,transparent 6px 14px);animation:segMove 2s linear infinite}
+@keyframes segMove{to{transform:translate3d(28px,0,0)}}
 .cl .br{height:1px;margin-top:-.5px;background:repeating-linear-gradient(90deg,rgba(237,234,245,.16) 0 2px,transparent 2px 7px)}
 .cl .ds{border-radius:50%;background:#EDEAF5;transform:translate(-50%,-50%)}
 .cn{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center}
 .orbn{position:relative;display:grid;place-items:center;width:var(--cd,168px);height:var(--cd,168px);border-radius:50%;padding:0;cursor:pointer;color:inherit;border:1px solid rgba(237,234,245,.16);background:radial-gradient(circle at 35% 30%,#121B3A,#080D1D 72%);transform:scale(.54);transition:transform 420ms cubic-bezier(.22,1,.36,1),box-shadow 320ms ease,border-color 320ms ease}
 .orbn::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--pc,#5FD6FF) 50%,transparent);opacity:0;transition:opacity 320ms ease;animation:spin 40s linear infinite}
-.orbn .gl{display:block;width:calc(var(--cd,168px) * .47);height:calc(var(--cd,168px) * .47);background:no-repeat center/100% 100%;opacity:.42;transform:scale(.84);transition:opacity 320ms ease,transform 420ms cubic-bezier(.22,1,.36,1)}
+.orbn .gl{display:block;width:calc(var(--cd,168px) * .47);height:calc(var(--cd,168px) * .47);background:no-repeat center/100% 100%;opacity:.42;filter:saturate(.16) brightness(.9);transform:scale(.84);transition:opacity 320ms ease,filter 360ms ease,transform 420ms cubic-bezier(.22,1,.36,1)}
 .cn.on .orbn{transform:scale(1.12);border-color:color-mix(in srgb,var(--pc,#5FD6FF) 66%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--pc,#5FD6FF) 20%,transparent),inset 0 0 32px color-mix(in srgb,var(--pc,#5FD6FF) 20%,transparent);cursor:default}
 .cn::before{content:"";position:absolute;left:50%;top:calc(var(--cd,168px) / 2);width:calc(var(--cd,168px) * 1.95);aspect-ratio:1;transform:translate(-50%,-50%) scale(.42);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--pc,#309AE7) 22%,transparent),color-mix(in srgb,var(--pc,#309AE7) 7%,transparent) 54%,transparent);opacity:0;pointer-events:none;transition:opacity 380ms ease,transform 420ms cubic-bezier(.22,1,.36,1)}
 .cn.on::before{opacity:.82;transform:translate(-50%,-50%) scale(1.04)}
 .cn > *{position:relative}
 .cn.on .orbn::after{opacity:1}
-.cn.on .orbn .gl{opacity:1;transform:scale(1.06)}
-@media (hover:hover) and (pointer:fine){.cn:not(.on) .orbn:hover{transform:scale(.66);border-color:rgba(237,234,245,.4)}.cn:not(.on) .orbn:hover .gl{opacity:.8}}
+.cn.on .orbn .gl{opacity:1;filter:saturate(1) brightness(1);transform:scale(1.06)}
+@media (hover:hover) and (pointer:fine){.cn:not(.on) .orbn:hover{transform:scale(.66);border-color:rgba(237,234,245,.4)}.cn:not(.on) .orbn:hover .gl{opacity:.8;filter:saturate(.5) brightness(.96)}}
 .cinfo{margin-top:6px;transition:transform 420ms cubic-bezier(.22,1,.36,1)}
 .cn.on .cinfo{transform:translateY(38px)}
 .cinfo .k{display:block;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;color:#8A93A8}

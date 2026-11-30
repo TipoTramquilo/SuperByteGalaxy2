@@ -376,7 +376,7 @@ export function initEffects(): void {
       { rootMargin: '160px' },
     );
     document
-      .querySelectorAll('.hero,.trust,#sectores,.cons-sec,#metodo,#nosotros,.cta,.privacy-main')
+      .querySelectorAll('.hero,.trust,#sectores,.cons-sec,#metodo,#nosotros,.cta')
       .forEach((section) => observer.observe(section));
   }
 

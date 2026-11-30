@@ -17,20 +17,25 @@ import { initAbyss } from './abyss';
 import { initNoSelect } from './noselect';
 import { initConsoleBanner } from './console-banner';
 
+const isPrivacy = Boolean(document.querySelector('.privacy-page'));
+
 initConsoleBanner();
-initNoSelect();
 initReveal();
-initEffects();
-initAbyss();
 initNav();
-initServices();
-initClients();
-initSectors();
-initProducts();
-initMethod();
-initAbout();
-initContact();
-initTrail();
-initContextMenu();
-initMeteors();
 initFooter();
+
+if (!isPrivacy) {
+  initNoSelect();
+  initEffects();
+  initAbyss();
+  initServices();
+  initClients();
+  initSectors();
+  initProducts();
+  initMethod();
+  initAbout();
+  initContact();
+  initTrail();
+  initContextMenu();
+  initMeteors();
+}

@@ -3,8 +3,7 @@
 .trust p{position:relative;text-align:center;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A93A8;margin-bottom:84px}
 
 .sec{padding:clamp(96px,11vw,160px) 0;position:relative}
-.kick{font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#5FD6FF}
-.h2{font:700 clamp(38px,4.6vw,64px)/1.02 "Satoshi",system-ui,sans-serif;letter-spacing:-.04em;margin-top:18px;text-wrap:balance}
+.h2{font:700 clamp(38px,4.6vw,64px)/1.02 "Satoshi",system-ui,sans-serif;letter-spacing:-.04em;text-wrap:balance}
 .sub{color:#8A93A8;font-size:18px;max-width:52ch;margin-top:18px}
 
 .ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}

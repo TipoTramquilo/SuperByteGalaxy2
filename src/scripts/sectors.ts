@@ -101,7 +101,6 @@ export function initSectors(): void {
   const stage = section.querySelector<HTMLElement>('.sol-stage');
   const vis = section.querySelector<HTMLElement>('.sol-vis');
   const arcSvg = section.querySelector<SVGSVGElement>('.sol-arc');
-  const arcBg = section.querySelector<SVGPathElement>('.sol-arc-bg');
   const arcHi = section.querySelector<SVGPathElement>('.sol-arc-hi');
   const arcGrad = section.querySelector<SVGLinearGradientElement>('#sol-arc-g');
   const planetsWrap = section.querySelector<HTMLElement>('.sol-planets');
@@ -180,14 +179,11 @@ export function initSectors(): void {
   };
 
   const syncArc = () => {
-    if (!arcSvg || !arcBg || !arcHi) return;
+    if (!arcSvg || !arcHi) return;
     arcSvg.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`);
     const outer = g.angles[2] ?? 34;
-    const mid = g.angles[1] ?? 20;
     const span = outer + 5;
-    const hiSpan = mid * 1.04;
-    arcBg.setAttribute('d', arcPath(g, -span, span));
-    arcHi.setAttribute('d', arcPath(g, -hiSpan, hiSpan));
+    arcHi.setAttribute('d', arcPath(g, -span, span));
     if (arcGrad) {
       arcGrad.setAttribute('x1', '0%');
       arcGrad.setAttribute('y1', '0%');

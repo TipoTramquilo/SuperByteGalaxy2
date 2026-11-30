@@ -10,23 +10,27 @@ export function initReveal(): void {
     return;
   }
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0.02, rootMargin: '0px 0px 2% 0px' },
-  );
-  items.forEach((el) => io.observe(el));
+  if (items.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.02, rootMargin: '0px 0px 2% 0px' },
+    );
+    items.forEach((el) => io.observe(el));
+  }
 
   /* las estrellas solo se animan cuando su sección está en pantalla */
-  const sky = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)),
-    { rootMargin: '120px 0px' },
-  );
-  skies.forEach((el) => sky.observe(el));
+  if (skies.length) {
+    const sky = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)),
+      { rootMargin: '120px 0px' },
+    );
+    skies.forEach((el) => sky.observe(el));
+  }
 }

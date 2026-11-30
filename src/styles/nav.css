@@ -7,6 +7,8 @@
 .nav > .w{display:flex;align-items:center;gap:32px;height:72px;transition:max-width 420ms var(--eo)}
 .nav.scrolled:not(.menu-open) > .w{max-width:1080px}
 .nav img{height:30px;display:block;margin-right:auto}
+.nav .nav-logo{display:inline-flex;margin-right:auto}
+.nav .nav-logo img{margin-right:0}
 .nav nav{display:flex;gap:4px}
 .nav nav a{font:500 14px/1 "IBM Plex Mono",monospace;color:#C9D0DE;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid transparent;transition:background-color 250ms ease,color 250ms ease,border-color 250ms ease}
 .nav nav a:hover{color:#FFFFFF}

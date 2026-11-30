@@ -13,14 +13,26 @@ export function initNav(): void {
 
   /* ---- sección visible ---- */
   const sectionEls = SECTIONS.map((id) => document.getElementById(id));
+  const availableSections = SECTIONS.map((id, i) => ({ id, el: sectionEls[i] })).filter(
+    (entry): entry is { id: string; el: HTMLElement } => Boolean(entry.el),
+  );
+  const hasSections = availableSections.length > 0;
   const links = SECTIONS.map((id) => header.querySelectorAll<HTMLAnchorElement>(`a[href="#${id}"]`));
   let current = '';
   let isScrolled = false;
   const spy = perFrame(() => {
     /* Leer geometría antes de escribir clases evita reflow forzado en cada cuadro del scroll. */
     const y = window.scrollY;
-    const vh = window.innerHeight;
     const nextScrolled = y > 36;
+    if (!hasSections) {
+      if (nextScrolled !== isScrolled) {
+        isScrolled = nextScrolled;
+        header.classList.toggle('scrolled', isScrolled);
+      }
+      return;
+    }
+
+    const vh = window.innerHeight;
     const line = vh * 0.45;
     let next = '';
     for (let k = 0; k < SECTIONS.length; k++) {
@@ -103,10 +115,9 @@ export function initNav(): void {
     window.scrollTo({ top: y, behavior: reducedMotion() ? 'auto' : 'smooth' });
   };
 
+  if (!hasSections) return;
+
   /* ---- navegación por categorías con ↑ / ↓ ---- */
-  const availableSections = SECTIONS.map((id, i) => ({ id, el: sectionEls[i] })).filter(
-    (entry): entry is { id: string; el: HTMLElement } => Boolean(entry.el),
-  );
   let pendingTarget: number | null = null;
   let pendingTimer = 0;
   const clearPending = () => {
@@ -125,10 +136,11 @@ export function initNav(): void {
       if (isEditable(ev.target)) return;
       if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.shiftKey) return;
       if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+      if (!availableSections.length) return;
 
       ev.preventDefault();
       ev.stopPropagation();
-      if (ev.repeat || !availableSections.length) return;
+      if (ev.repeat) return;
 
       const active = document.activeElement;
       if (active instanceof HTMLElement && !isEditable(active)) active.blur();

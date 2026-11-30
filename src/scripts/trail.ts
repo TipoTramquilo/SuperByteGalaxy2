@@ -14,7 +14,7 @@ const DIRTY_PAD = 24;
 const INTERACTIVE = 'a[href],button,[role="button"],summary,label';
 
 export function initTrail(): void {
-  if (!finePointer() || reducedMotion()) return;
+  if (!finePointer() || reducedMotion() || document.querySelector('.privacy-page')) return;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'ctrail';

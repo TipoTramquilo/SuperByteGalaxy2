@@ -12,7 +12,7 @@
 .sol-stage{display:grid;grid-template-columns:minmax(460px,566px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,3.6vw,52px);row-gap:clamp(28px,3.4svh,44px);align-items:center}
 
 .sect-h{grid-column:2;grid-row:1;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:10px;padding-top:clamp(18px,2.4svh,34px);width:100%}
-.sect-h .h2{font-size:clamp(36px,3.65vw,52px);margin-top:12px}
+.sect-h .h2{font-size:clamp(36px,3.65vw,52px)}
 .sect-h .ctrl .ct{margin-right:0}
 .sect-h::after{content:"";display:block;width:min(100%,380px);height:1px;margin-top:12px;background:linear-gradient(90deg,transparent,rgba(237,234,245,.18))}
 
@@ -39,7 +39,6 @@
 
 /* Arco orbital SVG */
 .sol-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.sol-arc-bg{stroke:rgba(237,234,245,.15);stroke-width:1.2;stroke-dasharray:3 9}
 .sol-arc-hi{stroke-width:1.8;stroke-linecap:round;stroke-dasharray:5 9;animation:solDash 1.9s linear infinite}
 @keyframes solDash{to{stroke-dashoffset:-28}}
 
@@ -76,14 +75,14 @@
 .sol-arm.on .sol-pbtn::after{opacity:1}
 
 /* Glifo interior (como .orbn .gl) */
-.sol-gl{display:block;width:62px;height:62px;background:no-repeat center/100% 100%;opacity:.56;transform:scale(.86);transition:opacity 320ms ease,transform var(--orb-t) var(--orb-e)}
-.sol-arm[data-tier="2"] .sol-gl{opacity:.48}
-.sol-arm.on .sol-gl{opacity:1;transform:scale(1.06)}
+.sol-gl{display:block;width:62px;height:62px;background:no-repeat center/100% 100%;opacity:.56;filter:saturate(.16) brightness(.9);transform:scale(.86);transition:opacity 320ms ease,filter 360ms ease,transform var(--orb-t) var(--orb-e)}
+.sol-arm[data-tier="2"] .sol-gl{opacity:.48;filter:saturate(.1) brightness(.85)}
+.sol-arm.on .sol-gl{opacity:1;filter:saturate(1) brightness(1);transform:scale(1.06)}
 
 @media (hover:hover) and (pointer:fine){
  .sol-arm[data-tier="1"] .sol-pbtn:hover{transform:scale(.66);border-color:rgba(237,234,245,.42)}
  .sol-arm[data-tier="2"] .sol-pbtn:hover{transform:scale(.52);opacity:.96;border-color:rgba(237,234,245,.4)}
- .sol-arm:not(.on) .sol-pbtn:hover .sol-gl{opacity:.85;transform:scale(.95)}
+ .sol-arm:not(.on) .sol-pbtn:hover .sol-gl{opacity:.85;filter:saturate(.5) brightness(.96);transform:scale(.95)}
 }
 
 /* Spotlight editorial a la derecha: alineado al margen derecho y diferenciado del título por escala y tono del planeta */
@@ -127,7 +126,7 @@
  .sol-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:14px;margin-top:0}
  .sect-h{grid-column:auto;grid-row:auto;justify-self:stretch;flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;text-align:left;gap:18px 28px;padding-top:0;margin-bottom:6px}
  .sect-h::after{display:none}
- .sect-h .h2{font-size:clamp(38px,4.6vw,64px);margin-top:18px}
+ .sect-h .h2{font-size:clamp(38px,4.6vw,64px)}
  .sol-vis{grid-column:auto;grid-row:auto;width:100%;max-width:520px;height:276px;margin:0 auto}
  .sol-sun{left:50%;top:-70px;width:520px;height:520px;transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 65%,#000 78%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 65%,#000 78%,#000 100%)}
  /* En móvil suavizamos muy sutilmente el brillo emitido (bloom y halos anchos) manteniendo nítido el borde del sol */

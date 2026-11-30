@@ -28,7 +28,7 @@
     "label": "@byte.xyz"
   },
   "linkedin": "https://www.linkedin.com/company/byte-services-2024/",
-  "privacy": "/politica-de-privacidad",
+  "privacy": "/privacy",
   "nav": [
     { "id": "inicio", "label": "Inicio" },
     { "id": "sectores", "label": "Experiencia" },
